@@ -28,3 +28,8 @@ y el `MiAvance.apk` más reciente. En Cloudflare Pages:
 
 - Rama de producción: `descarga`
 - Framework: None · Comando de build: (vacío) · Carpeta de salida: `/`
+
+## Cuentas (Cloudflare D1)
+
+La API vive en `functions/api/[[ruta]].js` (Pages Functions) y usa una base D1 conectada
+con el nombre **`DB`**. El esquema está en `cloudflare/schema.sql`.

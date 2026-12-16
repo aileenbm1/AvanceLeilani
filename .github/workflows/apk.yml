@@ -46,6 +46,7 @@ jobs:
         run: |
           mkdir -p /tmp/sitio
           cp web/* /tmp/sitio/
+          cp -r functions /tmp/sitio/functions
           cp MiAvance.apk /tmp/sitio/MiAvance.apk
           echo "Versión 1.0.${GITHUB_RUN_NUMBER} · $(TZ=America/Mexico_City date '+%d/%m/%Y %H:%M')" > /tmp/sitio/version.txt
           cd /tmp/sitio

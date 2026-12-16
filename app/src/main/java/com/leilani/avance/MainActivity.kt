@@ -28,6 +28,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Store.init(this)
+        Cloud.init(this)
         Reminders.createChannel(this)
         if (Store.data.settings.reminders) {
             if (Build.VERSION.SDK_INT >= 33 &&
@@ -37,6 +38,11 @@ class MainActivity : ComponentActivity() {
         }
         enableEdgeToEdge()
         setContent { AvanceTheme { App() } }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Cloud.uploadNow()
     }
 }
 
@@ -51,6 +57,11 @@ fun App() {
     var dateStr by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
     val date = LocalDate.parse(dateStr)
     var sub by remember { mutableStateOf<Sub?>(null) }
+    var showLogin by remember { mutableStateOf(!Cloud.loggedIn && !Cloud.sinCuenta) }
+    if (showLogin) {
+        Box(Modifier.fillMaxSize().background(Bg).systemBarsPadding()) { LoginScreen { showLogin = false } }
+        return
+    }
 
     BackHandler(enabled = sub != null || tab != 0) {
         if (sub != null) sub = null else tab = 0
@@ -84,7 +95,7 @@ fun App() {
                     1 -> RutinaScreen(date, { dateStr = it.toString() }) { sub = Sub.Ex(it) }
                     2 -> SemanaScreen { d -> dateStr = d.toString(); tab = 0 }
                     3 -> AvanceScreen()
-                    else -> PlanScreen()
+                    else -> PlanScreen { showLogin = true }
                 }
             }
         }

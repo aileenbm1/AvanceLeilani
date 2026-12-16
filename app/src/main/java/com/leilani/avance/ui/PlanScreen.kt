@@ -21,7 +21,7 @@ import com.leilani.avance.*
 import java.time.LocalDate
 
 @Composable
-fun PlanScreen() {
+fun PlanScreen(onLogin: () -> Unit = {}) {
     val data = Store.data
     val plan = data.plan
     val t = plan.targets
@@ -49,6 +49,7 @@ fun PlanScreen() {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
         Header("Desde ${plan.startDate}", plan.name)
+        AccountCard(onLogin)
 
         Card {
             T("Metas diarias", 14.sp, bold = true)

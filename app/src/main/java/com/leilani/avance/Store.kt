@@ -32,6 +32,7 @@ object Store {
     fun update(f: (AppData) -> AppData) {
         data = f(data)
         save()
+        Cloud.scheduleUpload()
     }
 
     private fun save() {
@@ -46,6 +47,8 @@ object Store {
         val imported = json.decodeFromString(AppData.serializer(), text)
         update { imported }
     }
+
+    fun hasAnyData() = data.days.isNotEmpty() || data.measures.isNotEmpty()
 
     // ---- ayudantes ----
     fun key(d: LocalDate) = d.toString()

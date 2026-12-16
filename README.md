@@ -20,3 +20,11 @@ Cada vez que se sube un cambio, GitHub Actions construye el APK y lo publica en
 
 Kotlin + Jetpack Compose, datos en un archivo JSON local, notificaciones con AlarmManager.
 El plan #1 y la rutina están en `app/src/main/java/com/leilani/avance/PlanData.kt`.
+
+## Descarga desde Cloudflare Pages
+
+El workflow también publica la rama **`descarga`** con una página sencilla (`index.html`)
+y el `MiAvance.apk` más reciente. En Cloudflare Pages:
+
+- Rama de producción: `descarga`
+- Framework: None · Comando de build: (vacío) · Carpeta de salida: `/`

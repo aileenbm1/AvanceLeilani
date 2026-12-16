@@ -1,4 +1,4 @@
-// API de Mi Avance (Cloudflare Pages Functions + D1, binding "DB")
+// API de Mi Avance (Cloudflare Worker + D1, binding "DB")
 // POST /api/registro {email, password, nombre}
 // POST /api/login    {email, password}
 // POST /api/salir
@@ -42,10 +42,9 @@ async function currentUser(db, request) {
   ).bind(token).first();
 }
 
-export async function onRequest({ request, env, params }) {
+export async function handleApi(request, env, ruta) {
   const db = env.DB;
   if (!db) return json({ error: "Falta conectar la base de datos D1 con el nombre DB" }, 500);
-  const ruta = (params.ruta || []).join("/");
   const m = request.method;
 
   try {

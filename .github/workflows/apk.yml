@@ -2,7 +2,6 @@ name: Construir APK
 
 on:
   push:
-    branches-ignore: [descarga]
   workflow_dispatch:
 
 permissions:
@@ -42,17 +41,3 @@ jobs:
           gh release create ultima-version MiAvance.apk --prerelease --target "$GITHUB_SHA" \
             --title "Mi Avance · última versión (${GITHUB_REF_NAME} #${GITHUB_RUN_NUMBER})" \
             --notes "Descarga MiAvance.apk desde tu teléfono e instálalo. Las nuevas versiones se instalan encima sin borrar tus datos."
-      - name: Publicar página de descarga para Cloudflare (rama descarga)
-        run: |
-          mkdir -p /tmp/sitio
-          cp web/* /tmp/sitio/
-          cp -r functions /tmp/sitio/functions
-          cp MiAvance.apk /tmp/sitio/MiAvance.apk
-          echo "Versión 1.0.${GITHUB_RUN_NUMBER} · $(TZ=America/Mexico_City date '+%d/%m/%Y %H:%M')" > /tmp/sitio/version.txt
-          cd /tmp/sitio
-          git init -q -b descarga
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -qm "APK 1.0.${GITHUB_RUN_NUMBER}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" descarga

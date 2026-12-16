@@ -46,7 +46,7 @@ object Cloud {
             .apply()
     }
 
-    fun setServer(url: String) { server = url.trim().trimEnd('/'); persist() }
+    fun changeServer(url: String) { server = url.trim().trimEnd('/'); persist() }
     fun continuarSinCuenta() { sinCuenta = true; persist() }
 
     class ApiError(msg: String, val code: Int) : Exception(msg)

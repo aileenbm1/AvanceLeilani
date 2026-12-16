@@ -85,7 +85,7 @@ fun LoginScreen(onDone: () -> Unit) {
         T("Continuar sin cuenta", 13.sp, Muted, modifier = Modifier.clickable { Cloud.continuarSinCuenta(); onDone() }.padding(8.dp))
         T("Servidor", 11.sp, Muted, modifier = Modifier.clickable { showServer = !showServer }.padding(8.dp))
         if (showServer) {
-            OutlinedTextField(server, { server = it; Cloud.setServer(it) }, Modifier.fillMaxWidth(), label = { Text("Dirección de tu Cloudflare") }, singleLine = true)
+            OutlinedTextField(server, { server = it; Cloud.changeServer(it) }, Modifier.fillMaxWidth(), label = { Text("Dirección de tu Cloudflare") }, singleLine = true)
         }
     }
 

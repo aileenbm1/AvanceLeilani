@@ -21,15 +21,8 @@ Cada vez que se sube un cambio, GitHub Actions construye el APK y lo publica en
 Kotlin + Jetpack Compose, datos en un archivo JSON local, notificaciones con AlarmManager.
 El plan #1 y la rutina están en `app/src/main/java/com/leilani/avance/PlanData.kt`.
 
-## Descarga desde Cloudflare Pages
+## Cloudflare (Worker "avanceleilani")
 
-El workflow también publica la rama **`descarga`** con una página sencilla (`index.html`)
-y el `MiAvance.apk` más reciente. En Cloudflare Pages:
-
-- Rama de producción: `descarga`
-- Framework: None · Comando de build: (vacío) · Carpeta de salida: `/`
-
-## Cuentas (Cloudflare D1)
-
-La API vive en `functions/api/[[ruta]].js` (Pages Functions) y usa una base D1 conectada
-con el nombre **`DB`**. El esquema está en `cloudflare/schema.sql`.
+`wrangler.jsonc` despliega un Worker que sirve la página de descarga (`web/`), redirige
+`/MiAvance.apk` a la última versión publicada en GitHub Releases y expone la API de cuentas
+(`worker/api.js`) con la base D1 conectada como **`DB`**. El esquema está en `cloudflare/schema.sql`.

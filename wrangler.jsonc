@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "avanceleilani",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./web", "binding": "ASSETS" }
+  // La base de datos D1 se agrega aquí cuando exista:
+  // "d1_databases": [{ "binding": "DB", "database_name": "mi-avance", "database_id": "..." }]
+}

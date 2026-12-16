@@ -3,7 +3,8 @@
   "name": "avanceleilani",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./web", "binding": "ASSETS" }
-  // La base de datos D1 se agrega aquí cuando exista:
-  // "d1_databases": [{ "binding": "DB", "database_name": "mi-avance", "database_id": "..." }]
+  "assets": { "directory": "./web", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "mi-avance", "database_id": "d7a62483-34f1-4343-8fc3-776ba3f7c47e" }
+  ]
 }

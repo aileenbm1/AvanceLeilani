@@ -11,7 +11,7 @@ import java.net.URL
 
 /** Cuenta en la nube (Cloudflare Pages Functions + D1). */
 object Cloud {
-    const val DEFAULT_SERVER = "https://avanceleilani.pages.dev"
+    const val DEFAULT_SERVER = "https://avanceleilani.le1.workers.dev"
 
     var server by mutableStateOf(DEFAULT_SERVER); private set
     var token by mutableStateOf(""); private set
@@ -31,7 +31,7 @@ object Cloud {
     fun init(c: Context) {
         ctx = c.applicationContext
         val p = prefs()
-        server = p.getString("server", DEFAULT_SERVER) ?: DEFAULT_SERVER
+        server = (p.getString("server", DEFAULT_SERVER) ?: DEFAULT_SERVER).let { if (it.contains("pages.dev")) DEFAULT_SERVER else it }
         token = p.getString("token", "") ?: ""
         email = p.getString("email", "") ?: ""
         nombre = p.getString("nombre", "") ?: ""

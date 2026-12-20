@@ -49,6 +49,8 @@ class MainActivity : ComponentActivity() {
 sealed class Sub {
     data class Meal(val id: String) : Sub()
     data class Ex(val id: String) : Sub()
+    data object Shop : Sub()
+    data object ShopOptions : Sub()
 }
 
 @Composable
@@ -90,12 +92,14 @@ fun App() {
             when (val s = sub) {
                 is Sub.Meal -> MealScreen(date, s.id) { sub = null }
                 is Sub.Ex -> ExerciseScreen(date, s.id, onBack = { sub = null }, onNext = { sub = Sub.Ex(it) })
+                Sub.Shop -> ShopScreen(onBack = { sub = null }, openOptions = { sub = Sub.ShopOptions })
+                Sub.ShopOptions -> ShopOptionsScreen { sub = Sub.Shop }
                 null -> when (tab) {
-                    0 -> HoyScreen(date, { dateStr = it.toString() }) { sub = Sub.Meal(it) }
+                    0 -> HoyScreen(date, { dateStr = it.toString() }, { sub = Sub.Shop }) { sub = Sub.Meal(it) }
                     1 -> RutinaScreen(date, { dateStr = it.toString() }) { sub = Sub.Ex(it) }
                     2 -> SemanaScreen { d -> dateStr = d.toString(); tab = 0 }
                     3 -> AvanceScreen()
-                    else -> PlanScreen { showLogin = true }
+                    else -> PlanScreen(onLogin = { showLogin = true }, openShop = { sub = Sub.Shop })
                 }
             }
         }

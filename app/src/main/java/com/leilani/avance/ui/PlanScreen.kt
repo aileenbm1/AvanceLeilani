@@ -21,7 +21,7 @@ import com.leilani.avance.*
 import java.time.LocalDate
 
 @Composable
-fun PlanScreen(onLogin: () -> Unit = {}) {
+fun PlanScreen(onLogin: () -> Unit = {}, openShop: () -> Unit = {}) {
     val data = Store.data
     val plan = data.plan
     val t = plan.targets
@@ -50,6 +50,7 @@ fun PlanScreen(onLogin: () -> Unit = {}) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
         Header("Desde ${plan.startDate}", plan.name)
         AccountCard(onLogin)
+        OutlineBtn("🛒 Lista del súper y opciones de comida", Lime, Modifier.fillMaxWidth().padding(top = 10.dp)) { openShop() }
 
         Card {
             T("Metas diarias", 14.sp, bold = true)

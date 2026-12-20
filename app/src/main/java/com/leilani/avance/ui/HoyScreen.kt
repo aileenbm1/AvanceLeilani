@@ -27,7 +27,7 @@ fun fmtDay(d: LocalDate): String =
     d.format(DateTimeFormatter.ofPattern("EEEE d MMM", es)).replaceFirstChar { it.uppercase() }
 
 @Composable
-fun HoyScreen(date: LocalDate, onDate: (LocalDate) -> Unit, openMeal: (String) -> Unit) {
+fun HoyScreen(date: LocalDate, onDate: (LocalDate) -> Unit, openShop: () -> Unit, openMeal: (String) -> Unit) {
     val data = Store.data
     val plan = data.plan
     val log = Store.day(date)
@@ -123,6 +123,7 @@ fun HoyScreen(date: LocalDate, onDate: (LocalDate) -> Unit, openMeal: (String) -
             }
             T("➕ Agregar algo fuera del plan", 13.sp, Lime, modifier = Modifier.padding(top = 6.dp).clickable { showExtra = true })
         }
+        OutlineBtn("🛒 Lista del súper", Lime, Modifier.fillMaxWidth().padding(top = 10.dp)) { openShop() }
 
         // ---- Agua + suplementos ----
         Card {

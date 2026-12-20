@@ -109,6 +109,16 @@ data class Settings(
 )
 
 @Serializable
+data class ShopState(
+    val period: Int = 15,
+    val checked: Set<String> = emptySet(),
+    val postPan: Int? = null,      // días de post entreno opción 1 (el resto camote)
+    val pollo: Int? = null,        // días de comida #2 con pollo (el resto camarón)
+    val fresas: Int? = null,       // días de batido con fresas (el resto blueberries)
+    val sandwich: Int? = null,     // cenas de sándwich (el resto arrachera)
+)
+
+@Serializable
 data class AppData(
     val version: Int = 1,
     val plan: DietPlan = PlanData.plan1(),
@@ -117,6 +127,7 @@ data class AppData(
     val measures: List<Measure> = emptyList(),
     val photos: List<Photo> = emptyList(),
     val settings: Settings = Settings(),
+    val shop: ShopState = ShopState(),
 )
 
 // ---------- Rutina ----------
